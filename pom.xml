@@ -23,6 +23,9 @@
 		<skipIntegrationTests>true</skipIntegrationTests>
 		<expressly.version>5.0.0</expressly.version>
 		<junit-jupiter.version>5.10.2</junit-jupiter.version>
+		<junit4.version>4.13.2</junit4.version>
+		<h2.version>2.3.232</h2.version>
+		<guava.version>33.4.8-jre</guava.version>
 		<mockito.version>4.2.0</mockito.version>
 		<spring.version>6.1.14</spring.version>
 		<weld.version>5.1.2.Final</weld.version>
@@ -414,6 +417,26 @@
 			</resource>
 		</resources>
 	</build>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>junit</groupId>
+				<artifactId>junit</artifactId>
+				<version>${junit4.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.h2database</groupId>
+				<artifactId>h2</artifactId>
+				<version>${h2.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.google.guava</groupId>
+				<artifactId>guava</artifactId>
+				<version>${guava.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 
 	<dependencies>
 		<dependency>
