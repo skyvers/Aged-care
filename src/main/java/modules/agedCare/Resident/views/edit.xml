@@ -21,14 +21,13 @@
 
 		</tab>
 		<tab title="Assessments">
+			<!-- Updated 2 December 2026 to keep restricted details out of the shared summary. -->
 			<dataGrid binding="assessments">
 				<boundColumn binding="hygieneAssessment" />
-				<boundColumn binding="painAssessment" />
 				<boundColumn binding="continenceAssessment" />
 				<boundColumn binding="sleepAssessment" />
-				<boundColumn binding="behaviourAssessment" />
-				<boundColumn binding="createdBy" />
-				<boundColumn binding="assessmentReview" />
+				<boundColumn binding="createdBy" editable="false" />
+				<boundColumn binding="assessmentReview" editable="false" />
 				<onAddedHandlers />
 				<onEditedHandlers />
 				<onRemovedHandlers />

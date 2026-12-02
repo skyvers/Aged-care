@@ -9,7 +9,8 @@
 	<description><![CDATA[Details of the resident admitted to the facility.]]></description>
 	<bizKey expression="Resident - {residentID}" />
 	<attributes>
-		<text required="true" name="residentID">
+		<!-- Updated 2 December 2026 to allow the ID to be assigned on first save. -->
+		<text name="residentID">
 			<displayName>Resident ID</displayName>
 			<length>100</length>
 		</text>

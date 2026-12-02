@@ -23,13 +23,15 @@ The Resident list shows the details of each resident, according to the attribute
 
 So that we can control exactly what is shown in the list, we will define a query and specify what columns are shown and in which order. To do this, we add a query definition to the agedCare module (as shown below).
 
-To make the application easier to use, it can be useful to hide some columns in the list. In this case we will hide the attributes `admissionDate` and `residentId` for the Resident records, and display the Resident photo as a thumbnail image.
+To make the application easier to use, it can be useful to hide some columns in the list. In this case we will hide the attributes `admissionDate` and `residentID` for the Resident records, and display the Resident photo as a thumbnail image.
 
 A thumbnail is a scaled down version of the image. If you store high quality images of each resident (e.g. 5MB each), when you include these images in the list, the user would have to receive a lot of data to view the list. For example, if there were 50 rows of Resident data, this would mean that the user would have to receive 50x5MB of data. This would make the `list` view appear very slow to use. Instead, Skyve automatically generates scaled down versions of images (thumbnails) and these can be included in the `list` so that application performance is not compromised.
 
 This means we can include a thumbnail column in our query to show the images of each Resident without significantly impacting the performance of our application.
 
 Open agedCare.xml in the `modules.agedCare` package inside the `src/main/java` folder.
+
+Updated 2 December 2026: query bindings match the example application attribute names.
 
 Immediately after the Menu declaration in agedCare.xml, declare Queries as shown below:
 
@@ -45,7 +47,7 @@ Immediately after the Menu declaration in agedCare.xml, declare Queries as shown
     	<column binding="roomNo" sortOrder="ascending" />
     	<column binding="BIO" sortOrder="ascending" />
     	<column binding="admissionDate" sortOrder="ascending" hidden="true" />
-    	<column binding="facility.facilityName" sortOrder="ascending" />
+        <column binding="facilityName" sortOrder="ascending" />
     </columns>
     </query>
 </queries>
@@ -120,7 +122,7 @@ To apply the change, stop the `WildFly` server, run the `Generate Domain` comman
 
 In the `Assessment` document, you can see the different assessments related to each resident.
 
-Let's hide `painAssessement` `behaviourAssessment` and `assessmentReviewTime` from the document and add the resident's name and photo.
+Let's hide `painAssessment` `behaviourAssessment` and `assessmentReview` from the document and add the resident's name and photo.
 
 To add the resident name and photo in the `Assessment` document, we need to define the collection in the Resident document first.
 
@@ -151,8 +153,8 @@ Let's try defining a query: Add a query to your module (the agedCare.xml file):
     	<column binding="continenceAssessment" sortOrder="ascending" />
     	<column binding="sleepAssessment" sortOrder="ascending" />
     	<column binding="behaviourAssessment" sortOrder="ascending" hidden="true" />
-    	<column binding="assessmentCreatedBy" sortOrder="ascending" />
-    	<column binding="assessmentReviewTime" sortOrder="ascending" hidden="true" />
+        <column binding="createdBy" sortOrder="ascending" />
+        <column binding="assessmentReview" sortOrder="ascending" hidden="true" />
     </columns>
 </query>
 ```

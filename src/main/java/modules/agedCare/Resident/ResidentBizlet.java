@@ -22,8 +22,9 @@ public class ResidentBizlet extends Bizlet<Resident> {
 	@Override
 	public void preSave(Resident bean) throws Exception {
 
+		// Updated 2 December 2026 to use the tutorial's R prefix for new resident IDs.
 		if (bean.getResidentID() == null) {
-			String residentId = CORE.getNumberGenerator().next("P", Resident.MODULE_NAME, Resident.DOCUMENT_NAME,
+			String residentId = CORE.getNumberGenerator().next("R", Resident.MODULE_NAME, Resident.DOCUMENT_NAME,
 					Resident.residentIDPropertyName, 4);
 			bean.setResidentID(residentId);
 			return;

@@ -88,11 +88,21 @@ NOTE: do not use the Eclipse EE9 preview, you will need the Jakarta EE Full & We
 
 #### Download and Install JDK
 
-  - Install an OpenJDK 17 version from [AdoptOpenJDK](https://adoptium.net/temurin/releases/?package=jdk&version=17) (or an alternative OpenJDK of your choice)
+Tested 2 December 2026: Eclipse Temurin 21.0.13.1+2, Skyve 9.4.3 and WildFly 39.0.1.Final on macOS ARM64.
+
+  - Install [Eclipse Temurin JDK 21](https://adoptium.net/temurin/releases/?package=jdk&version=21) for your operating system and CPU architecture.
+  - Set `JAVA_HOME` and your IDE's project/server runtime to JDK 21; this example project's `pom.xml` uses `<release>21</release>`.
+  - Check `java -version` and `mvn -version` both report Java 21 before building; the IDE's own runtime may be different.
+
+If you use Visual Studio Code, install its Java and XML tooling, open the cloned folder, select JDK 21 for the project, and use the same Maven goals and WildFly deployment files shown below.
+
+```sh
+mvn clean compile skyve:generateDomain test war:exploded
+```
 
 ## 3.3. Install and Configure Wildfly Server
 
-We need an application server to be able to access the application through our browser. For this we will demonstrate using Red Hat's Wildfly application server plugin. Skyve apps can be deployed on recent versions of Wildfly (27+).
+We need an application server to be able to access the application through our browser. For this we will demonstrate using Red Hat's Wildfly application server plugin. Use WildFly 39.0.1.Final with JDK 21 for the tested setup below; see the [WildFly 39 Java support guidance](https://www.wildfly.org/news/2026/01/16/WildFly-39-is-released/#java-se-support).
 
 ### Install Wildfly Server
 
@@ -134,7 +144,7 @@ After JBoss Tools is installed properly, follow these steps to install WildFly S
 
    ![server](../assets/images/wildfly/2.png "server")
 
-2. Select the WildFly version you wish to work with and click Next (Skyve currently supports versions 27+)
+2. Select the WildFly server adapter for WildFly 39 and click Next
 
    ![select server](../assets/images/wildfly/3.png "select server")
 
@@ -146,7 +156,7 @@ After JBoss Tools is installed properly, follow these steps to install WildFly S
 
    ![install runtime](../assets/images/wildfly/5.png "install runtime")
 
-5. Select the latest version of WildFly, then click Next
+5. Select WildFly 39.0.1.Final, then click Next (use the [WildFly downloads](https://www.wildfly.org/downloads/) archive if it is not listed)
 
    ![select runtime](../assets/images/wildfly/6.png "select runtime")
 

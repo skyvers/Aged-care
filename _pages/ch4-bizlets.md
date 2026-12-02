@@ -16,6 +16,8 @@ Each document package can include declarations of actions, reports, views and th
 
 You can read more about Bizlet and Extension classes in the [bizlet chapter](https://skyvers.github.io/skyve-dev-guide/bizlets/#bizlets) of the developer guide.
 
+Updated 2 December 2026: field names and number generation match the example application.
+
 ### Bizlet ResidentID
 
 First of all, let's show you how to create a Bizlet for the Resident document to customize the document behaviour. Skyve uses a naming convention to locate the Bizlet for a document, where it expects the bizlet to be named `<DocumentName>Bizlet`. So for our Resident document, we will be creating a `ResidentBizlet`.
@@ -70,10 +72,12 @@ To test, redeploy the application and click on a new record in the Resident docu
 
 In next few steps, we will see how we can use the `preSave()` Bizlet method.
 
+Remove `required="true"` from the `residentID` attribute in `Resident.xml` before moving number generation to `preSave()`.
+
 In the previous step, we created a `newInstance` method. Now, I want you to change the Bizlet and use the preSave() method instead of newInstance() as follows:
 
-- When we save the resident record, check if the residentId is null - if it is null, assign a new DocumentNumber using `modulesUtil.getNextDocumentNumber` (similar to what you did for newInstance)
-- Add a condition to the Resident.xml file called `hasID` which checks if `bean.getResidentId()!=null`
+- When we save the resident record, check if `bean.getResidentID()` is null; if it is, assign a number using `CORE.getNumberGenerator().next(...)` (similar to what you did for newInstance)
+- Add a condition to the Resident.xml file called `hasID` which checks if `bean.getResidentID()!=null`
 - Only show the `residentID` field in the Resident view if the `hasID` condition is true
 
 1. Modify the `ResidentBizlet.java` file and override `preSave()` (edit the ResidentBizlet.java file, go to source > override and implement method and select preSave() from list and click on OK).
@@ -112,7 +116,7 @@ public class ResidentBizlet extends Bizlet<Resident> {
 
 ![presave code](../doc_src_img/chapter9/8.jpg "presave code")
 
-3. Next, add a condition to the `Resident.xml` file called `hasID` which checks if `bean.getResident()!=null`
+3. Next, add a condition to the `Resident.xml` file called `hasID` which checks if `bean.getResidentID()!=null`
 4. Open `Resident.xml`, and add a condition after `attributes` as shown below:
 
 ```xml
@@ -150,12 +154,12 @@ After completing the details for the Resident record, press the save button and 
 In this section, we will add more functionality to the Assessment document, to automatically record the date and time that the Assessment record is created.
 To do this we will:
 
-- Add a new `dateTime` attribute to the Assessment document called `assesmentCreatedTime`
-- Add a `Bizlet` for `Assessment` to set the `assesmentCreatedTime` when a new assessment is created and record the user who created the assessment
+- Add a new `dateTime` attribute to the Assessment document called `assessmentCreatedTime`
+- Add a `Bizlet` for `Assessment` to set the `assessmentCreatedTime` when a new assessment is created and record the user who created the assessment
 - In the `Facility` view, show a `listGrid` of `Residents` at that facility
-- Add a `status` enumeration for Resident with appropriate values (current, discharged, deceased), where the default value is current
+- Add a `status` enumeration for Resident with appropriate values (current, discharged, deceased), where the default value is `current`
 
-1. Add a new `dateTime` attribute to the Assessment document called `assesmentCreatedTime` - to do this, in the `Assessment.xml` file, add a new attribute as below:
+1. Add a new `dateTime` attribute to the Assessment document called `assessmentCreatedTime` - to do this, in the `Assessment.xml` file, add a new attribute as below:
 
 ```xml
 <dateTime name="assessmentCreatedTime">
@@ -167,8 +171,8 @@ Next, modify the `_reviewDetail` view component - open the `_reviewDetail.xml` f
 
 ```xml
 <row>
-	<item>
-		<default binding="assessmentCreatedTime" />
+	<item label="Assessment Created Time" showLabel="true" required="false">
+		<label value="{assessmentCreatedTime|DD_MMM_YYYY_HH24_MI}" />
 	</item>
 </row>
 ```
@@ -177,7 +181,7 @@ Generate domain, and deploy your app to check that you can see the new field in 
 
 ![Assessment created date](../doc_src_img/chapter10/1.jpg "Assessment created date")
 
-2. Add a Bizlet for the Assessment document to automatically set the `assesmentCreatedTime` when a new assessment is created and to record the user who created the assessment. Firstly, create the `AssessmentBizlet.java` file as we did above:
+2. Add a Bizlet for the Assessment document to automatically set the `assessmentCreatedTime` when a new assessment is created and to record the user who created the assessment. Firstly, create the `AssessmentBizlet.java` file as we did above:
 
 - Right-click to the `Assessment` package and select New, then select Class in the sub-menu.
 - Follow the Quick Fix suggestions to resolve errors in `AssessmentBizlet.java` file and import all the packages.
@@ -191,7 +195,7 @@ import org.skyve.domain.types.DateTime;
 import org.skyve.metadata.model.document.Bizlet;
 
 import modules.admin.ModulesUtil;
-import modules.agedCare1.domain.Assessment;
+import modules.agedCare.domain.Assessment;
 
 public class AssessmentBizlet extends Bizlet<Assessment> {
 
@@ -200,7 +204,7 @@ public class AssessmentBizlet extends Bizlet<Assessment> {
 	@Override
 	public Assessment newInstance(Assessment bean) throws Exception {
 		bean.setAssessmentCreatedTime(new DateTime());
-		bean.setAssessmentCreatedBy(ModulesUtil.currentAdminUser());
+		bean.setCreatedBy(ModulesUtil.currentAdminUser());
 		return super.newInstance(bean);
 	}
 }
@@ -220,7 +224,7 @@ Go to the `Facility` package and open the `edit.xml` to add a listGrid as below
 
 ```xml
 <listGrid continueConversation="true" query="qResident">
-	<filterParameter filterBinding="facility" operator="equal"valueBinding="bizId" />
+	<filterParameter filterBinding="facilityName" operator="equal" valueBinding="bizId" />
 </listGrid>
 ```
 
@@ -232,7 +236,7 @@ Generate domain to check the result.
 
 4. Next we will modify our application to record a status for each Resident.
 
-To do this, we will add a enumeration called `residentStatus` to the Resident document, with values (current, discharged, deceased), where the default value is current.
+To do this, we will add a enumeration called `residentStatus` to the Resident document, with values (current, discharged, deceased), where the default value is `current`.
 
 Open the `Resident.xml` and add this code in `<attributes>`
 
@@ -258,7 +262,7 @@ Next, open `_residentInfo.xml` and add a row:
 </row>
 ```
 
-Generate domain, and deploy the app again. You can see the new field in Assessment, `Resident Status`.
+Generate domain, and deploy the app again. You can see the new `Resident Status` field in Resident.
 
 ![Status](../doc_src_img/chapter10/5.jpg "Status")
 

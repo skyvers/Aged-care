@@ -10,7 +10,18 @@ sidebar:
 
 Actions represent behaviours that impact our application data. Actions can be in the form of buttons, hyperlinks or API calls. For more detail, see the developer guide [chapter on actions](https://skyvers.github.io/skyve-dev-guide/actions/).
 
-Next, we will add an action that only a nurse can click, which sets the status of the assessment to `reviewed=true` and sets the `assessmentReviewDate`.
+Updated 2 December 2026: reviewing records the nurse separately and preserves the assessment creator.
+
+Next, we will add an action available to the `Nurses` role, which sets `assessmentReview` to the review time and `nurse` to the reviewing user; a populated review time indicates that the assessment has been reviewed.
+
+Add the reviewer association inside `<attributes>` in `Assessment.xml`, then generate domain:
+
+```xml
+<association type="aggregation" name="nurse">
+	<displayName>Assessment Reviewed By</displayName>
+	<documentName>User</documentName>
+</association>
+```
 
 Firstly, we will create an action class in the actions package (within the document package) that implements `org.skyve.metadata.controller.ServerSideAction` - that is, an action that will be run on the Server (rather than in the user's browser).
 
@@ -39,7 +50,7 @@ import org.skyve.metadata.controller.ServerSideActionResult;
 import org.skyve.web.WebContext;
 
 import modules.admin.ModulesUtil;
-import modules.agedCare1.domain.Assessment;
+import modules.agedCare.domain.Assessment;
 
 public class Reviewed implements ServerSideAction<Assessment> {
 
@@ -47,8 +58,8 @@ public class Reviewed implements ServerSideAction<Assessment> {
 
 	@Override
 	public ServerSideActionResult<Assessment> execute(Assessment bean, WebContext webContext) throws Exception {
-		bean.setAssessmentReviewTime(new DateTime());
-		bean.setAssessmentCreatedBy(ModulesUtil.currentAdminUser());
+		bean.setAssessmentReview(new DateTime());
+		bean.setNurse(ModulesUtil.currentAdminUser());
 		return new ServerSideActionResult<>(bean);
 	}
 }
@@ -73,7 +84,13 @@ Open `edit.xml` in the `Assessment` package to add the action as shown below:
 
 To do this, modify the role definitions in the module (the `agedCare.xml` file).
 
-In our document, only Nurses can review the assessments, so we can add the `action` in nurse role under `privileges` as below
+In the `Nurses` role, add the `Reviewed` action under the Assessment document privileges as shown below:
+
+```xml
+<document name="Assessment" permission="CRUDC">
+	<action name="Reviewed" />
+</document>
+```
 
 ![Action in nurse role](../doc_src_img/chapter11/6.jpg "Add action in nurse role")
 
@@ -83,23 +100,28 @@ To check your changes, generate domain and redeploy your application, and sign i
 
 Congratulations, we are almost finished.
 
-The last step is to ensure that the Assessment Reviewed Time can only be changed using the action (which is restricted to Nurse users).
+The last step is to make review details display-only on this form while the `Reviewed` action remains restricted to the `Nurses` role.
 
-To do this, modify the Resident view in `_reviewDetail.xml`, and change the `Assessment Review Time` attribute to be `enabled="false"`, like this:
+To do this, modify the Assessment view component `_reviewDetail.xml` and display the review time and reviewer as read-only values:
 
 ```xml
 <row>
-   <item>
-     <textField binding="assessmentReviewTime" enabled="false" />
+   <item label="Assessment Review Time" showLabel="true" required="false">
+     <label value="{assessmentReview|DD_MMM_YYYY_HH24_MI}" />
+   </item>
+</row>
+<row>
+   <item label="Assessment Reviewed By" showLabel="true" required="false">
+     <label binding="nurse.userName" formatted="true" />
    </item>
 </row>
 ```
 
-Save the changes to the view, return to your browser and refresh the screen to see the change. The Assessment Reviewed Time can now only be modified by a Nurse using the action.
+Save the changes to the view, return to your browser and refresh the screen to see the change. The form now displays review details without allowing direct editing.
 
 You can see the Reviewed button on the top.
 
-When you click on the Reviewed button, it sets the Assessment Review field with the current date and time.
+When you click Reviewed, it records the current nurse and review time without changing Assessment Created By or Assessment Created Time.
 
 ![Reviewed](../doc_src_img/chapter11/8.jpg "Reviewed")
 

@@ -10,9 +10,11 @@ sidebar:
 
 Use this H2 Docker deployment to build and browser-test local changes without configuring a local Wildfly server.
 
+Updated 2 December 2026: the local deployment pins the WildFly 39 image and binds its ports to localhost.
+
 ## Prerequisites
 
-- Maven is installed
+- JDK 21 and Maven are installed
 - Docker and Docker Compose are installed
 - Docker is running
 
@@ -21,7 +23,7 @@ Use this H2 Docker deployment to build and browser-test local changes without co
 Build the exploded WAR and content add-in from the project root:
 
 ```bash
-mvn clean compile skyve:generateDomain war:exploded
+mvn clean compile skyve:generateDomain test war:exploded
 ```
 
 ## Prepare the deployment

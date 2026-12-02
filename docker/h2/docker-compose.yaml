@@ -1,14 +1,14 @@
 # Creates a H2 database and wildfly instance
 # Usage: docker-compose up
-version: '2.0'
 services:
   agedCare_wildfly:
     container_name: agedCare_wildfly_h2
-    image: 'bizhubaustralia/skyve-wildfly:latest'
+    # Verified 2 December 2026 to pin the published WildFly 39 image for reproducible local setup.
+    image: 'bizhubaustralia/skyve-wildfly:39@sha256:e2fd96b38f57f5175f48512ff55c6173568f7ced32d8459eef48f1923e011af8'
     ports:
-      - '8081:8080'
-      - '9991:9990'
-      - '8788:8787'
+      - '127.0.0.1:8081:8080'
+      - '127.0.0.1:9991:9990'
+      - '127.0.0.1:8788:8787'
     environment:
       SKYVE_CONTENT: '/content/'
       SKYVE_DATASTORE_DIALECT: 'org.skyve.impl.persistence.hibernate.dialect.H2SpatialDialect'

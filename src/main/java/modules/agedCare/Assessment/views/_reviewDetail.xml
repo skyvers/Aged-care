@@ -3,28 +3,29 @@
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	name="_reviewDetail" title="Review Detail"
 	xsi:schemaLocation="http://www.skyve.org/xml/view ../../../../schemas/view.xsd">
+	<!-- Updated 2 December 2026 to display system-recorded attribution as read-only. -->
 	<form border="true" borderTitle="Review Detail">
 		<column percentageWidth="30" responsiveWidth="4" />
 		<column />
 		<row>
-			<item>
-				<default binding="createdBy" />
+			<item label="Assessment Created By" showLabel="true" required="false">
+				<label binding="createdBy.userName" formatted="true" />
 			</item>
 		</row>
 		
 		<row>
-			<item>
-				<default binding="assessmentReview" />
+			<item label="Assessment Review Time" showLabel="true" required="false">
+				<label value="{assessmentReview|DD_MMM_YYYY_HH24_MI}" />
 			</item>
 		</row>
 		<row>
-			<item>
-				<default binding="assessmentCreatedTime" />
+			<item label="Assessment Created Time" showLabel="true" required="false">
+				<label value="{assessmentCreatedTime|DD_MMM_YYYY_HH24_MI}" />
 			</item>
 		</row>
 		<row>
-			<item>
-				<default binding="nurse" />
+			<item label="Assessment Reviewed By" showLabel="true" required="false">
+				<label binding="nurse.userName" formatted="true" />
 			</item>
 		</row>
 	</form>
