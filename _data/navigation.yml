@@ -3,6 +3,10 @@ docs:
     children:
       - title: "Tutorial Overview"
         url: /
+      - title: "How Skyve Fits Together"
+        url: /understanding-skyve/
+      - title: "Verify Your Application"
+        url: /verify-your-application/
       - title: "Local Docker Deployment"
         url: /local-docker-deployment/
   - title: No-code Development

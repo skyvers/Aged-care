@@ -103,6 +103,12 @@ When you click on the Reviewed button, it sets the Assessment Review field with 
 
 ![Reviewed](../doc_src_img/chapter11/8.jpg "Reviewed")
 
+### Check the saved result
+
+Added 2 December 2026: the [two-user verification exercise]({{ '/verify-your-application/#try-the-complete-carer-to-nurse-workflow' | relative_url }}) checks the review after saving and reopening it.
+
+The example Action sets values on the Assessment bean. Complete the screen's Save operation, including its parent Resident when editing a child Assessment, before checking persistence by leaving and reopening the record. The verification page also includes a small JUnit example using the repository's existing test base.
+
 Congratulations, you have completed the Aged Care tutorial!
 
 In this tutorial, you learned how to:
