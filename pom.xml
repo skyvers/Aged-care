@@ -25,7 +25,8 @@
 		<junit-jupiter.version>5.10.2</junit-jupiter.version>
 		<junit4.version>4.13.2</junit4.version>
 		<h2.version>2.3.232</h2.version>
-		<guava.version>33.4.8-jre</guava.version>
+		<!-- Updated 3 December 2026 to fix Guava deserialization memory exhaustion (CVE-2026-102554). -->
+		<guava.version>33.7.2-jre</guava.version>
 		<mockito.version>4.2.0</mockito.version>
 		<spring.version>6.1.14</spring.version>
 		<weld.version>5.1.2.Final</weld.version>
