@@ -65,7 +65,7 @@
 					<artifactId>maven-compiler-plugin</artifactId>
 					<version>3.11.0</version>
 					<configuration>
-						<!-- Updated 2 December 2026 to compile against the tested Java 21 API and bytecode level. -->
+
 						<release>21</release>
 					</configuration>
 				</plugin>

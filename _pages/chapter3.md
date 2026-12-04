@@ -88,8 +88,6 @@ NOTE: do not use the Eclipse EE9 preview, you will need the Jakarta EE Full & We
 
 #### Download and Install JDK
 
-Tested 2 December 2026: Eclipse Temurin 21.0.13.1+2, Skyve 9.4.3 and WildFly 39.0.1.Final on macOS ARM64.
-
   - Install [Eclipse Temurin JDK 21](https://adoptium.net/temurin/releases/?package=jdk&version=21) for your operating system and CPU architecture.
   - Set `JAVA_HOME` and your IDE's project/server runtime to JDK 21; this example project's `pom.xml` uses `<release>21</release>`.
   - Check `java -version` and `mvn -version` both report Java 21 before building; the IDE's own runtime may be different.

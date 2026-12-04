@@ -95,7 +95,7 @@ The Resident document contains the attributes as below:
 | Admission Date | Date        |
 | Facility       | Association |
 
-Use `roomNo` for the Room Number attribute name and `facilityName` for the Facility association name to match the later code examples.
+Use `roomNo` for the Room Number attribute name and `facility` for the Facility association name to match the Facility document.
 
 The `Facility` attribute will be an association to a Facility (held in the Facility data table). The association represents a link to the entire Facility record (including name, address etc). In a database this is called a foreign key, but in Skyve it is called an association. In the Aged Care application we are building, we will expect to see a drop-down list for this attribute, so that the user can select the associated Facility record.
 
@@ -140,8 +140,6 @@ The attributes for Facility document are given below:
 | State            | Text        | 500    |
 | Facility Manager | Association |        |
 | Location         | Geometry    |        |
-
-Updated 2 December 2026: Facility Manager uses `admin.Contact`, matching the screenshot and example application.
 
 The `Facility Manager` attribute will be an association to a Contact in the Admin module, so that the user can select the person who manages the facility.
 

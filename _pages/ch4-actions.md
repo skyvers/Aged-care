@@ -10,8 +10,6 @@ sidebar:
 
 Actions represent behaviours that impact our application data. Actions can be in the form of buttons, hyperlinks or API calls. For more detail, see the developer guide [chapter on actions](https://skyvers.github.io/skyve-dev-guide/actions/).
 
-Updated 2 December 2026: reviewing records the nurse separately and preserves the assessment creator.
-
 Next, we will add an action available to the `Nurses` role, which sets `assessmentReview` to the review time and `nurse` to the reviewing user; a populated review time indicates that the assessment has been reviewed.
 
 Add the reviewer association inside `<attributes>` in `Assessment.xml`, then generate domain:
@@ -116,6 +114,8 @@ To do this, modify the Assessment view component `_reviewDetail.xml` and display
    </item>
 </row>
 ```
+
+The optional pipe (`|`) suffix applies a formatter to an expression’s result. In `{assessmentReview|DD_MMM_YYYY_HH24_MI}`, it formats the review time as day, abbreviated month, year, hour and minute; omitting the suffix leaves the expression without that explicit formatter. See the [expression types and formatter suffix documentation](https://skyvers.github.io/skyve-dev-guide/expressions/#expression-types) for further reading.
 
 Save the changes to the view, return to your browser and refresh the screen to see the change. The form now displays review details without allowing direct editing.
 

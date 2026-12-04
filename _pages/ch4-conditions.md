@@ -10,8 +10,6 @@ sidebar:
 
 In the Assessment document, users with the `Carers` role should not see Pain or Behaviour assessments on the tutorial screens.
 
-Updated 2 December 2026: these conditions control screen visibility and do not establish field access restrictions for APIs or exports.
-
 This can be achieved in Skyve by declaring a condition. In particular, we can have a condition to determine the visibility of some specified attributes on the screen. To begin with, we define the condition in the `Assessment.xml` file. We will define this condition as follows:
 
 ```xml

@@ -31,8 +31,6 @@ This means we can include a thumbnail column in our query to show the images of 
 
 Open agedCare.xml in the `modules.agedCare` package inside the `src/main/java` folder.
 
-Updated 2 December 2026: query bindings match the example application attribute names.
-
 Immediately after the Menu declaration in agedCare.xml, declare Queries as shown below:
 
 ```xml
@@ -47,11 +45,13 @@ Immediately after the Menu declaration in agedCare.xml, declare Queries as shown
     	<column binding="roomNo" sortOrder="ascending" />
     	<column binding="BIO" sortOrder="ascending" />
     	<column binding="admissionDate" sortOrder="ascending" hidden="true" />
-        <column binding="facilityName" sortOrder="ascending" />
+        <column binding="facility.facilityName" sortOrder="ascending" />
     </columns>
     </query>
 </queries>
 ```
+
+The `facility` association refers to a Facility record. Binding a column to `facility` displays that record’s business key; the compound binding `facility.facilityName` displays only its Facility Name field.
 
 Here the `content query column` provides a `content` column type for content items like image and file attachments.
 

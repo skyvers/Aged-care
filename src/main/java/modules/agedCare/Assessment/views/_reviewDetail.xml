@@ -3,7 +3,6 @@
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	name="_reviewDetail" title="Review Detail"
 	xsi:schemaLocation="http://www.skyve.org/xml/view ../../../../schemas/view.xsd">
-	<!-- Updated 2 December 2026 to display system-recorded attribution as read-only. -->
 	<form border="true" borderTitle="Review Detail">
 		<column percentageWidth="30" responsiveWidth="4" />
 		<column />

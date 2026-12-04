@@ -16,8 +16,6 @@ Each document package can include declarations of actions, reports, views and th
 
 You can read more about Bizlet and Extension classes in the [bizlet chapter](https://skyvers.github.io/skyve-dev-guide/bizlets/#bizlets) of the developer guide.
 
-Updated 2 December 2026: field names and number generation match the example application.
-
 ### Bizlet ResidentID
 
 First of all, let's show you how to create a Bizlet for the Resident document to customize the document behaviour. Skyve uses a naming convention to locate the Bizlet for a document, where it expects the bizlet to be named `<DocumentName>Bizlet`. So for our Resident document, we will be creating a `ResidentBizlet`.
@@ -72,11 +70,11 @@ To test, redeploy the application and click on a new record in the Resident docu
 
 In next few steps, we will see how we can use the `preSave()` Bizlet method.
 
-Remove `required="true"` from the `residentID` attribute in `Resident.xml` before moving number generation to `preSave()`.
+Remove `required="true"` from the `residentID` attribute in `Resident.xml` before moving number generation to `preSave()`. This allows the form to submit a new Resident without requiring the user to enter the generated ID. The server-side `ResidentBizlet.preSave()` assigns an ID when the record is saved and leaves existing IDs unchanged.
 
 In the previous step, we created a `newInstance` method. Now, I want you to change the Bizlet and use the preSave() method instead of newInstance() as follows:
 
-- When we save the resident record, check if `bean.getResidentID()` is null; if it is, assign a number using `CORE.getNumberGenerator().next(...)` (similar to what you did for newInstance)
+- When we save the resident record, check if `bean.getResidentID()` is null or blank; if it is, assign a number using `CORE.getNumberGenerator().next(...)` (similar to what you did for newInstance)
 - Add a condition to the Resident.xml file called `hasID` which checks if `bean.getResidentID()!=null`
 - Only show the `residentID` field in the Resident view if the `hasID` condition is true
 
@@ -103,7 +101,7 @@ public class ResidentBizlet extends Bizlet<Resident> {
 
 	@Override
 	public void preSave(Resident bean) throws Exception {
-	    if (bean.getResidentID() == null) {
+	    if (bean.getResidentID() == null || bean.getResidentID().isBlank()) {
 			String residentId = CORE.getNumberGenerator().next("R", Resident.MODULE_NAME, Resident.DOCUMENT_NAME, Resident.residentIDPropertyName, 4);
 
 			bean.setResidentID(residentId);
@@ -224,7 +222,7 @@ Go to the `Facility` package and open the `edit.xml` to add a listGrid as below
 
 ```xml
 <listGrid continueConversation="true" query="qResident">
-	<filterParameter filterBinding="facilityName" operator="equal" valueBinding="bizId" />
+	<filterParameter filterBinding="facility" operator="equal" valueBinding="bizId" />
 </listGrid>
 ```
 

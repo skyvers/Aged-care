@@ -21,7 +21,6 @@
 
 		</tab>
 		<tab title="Assessments">
-			<!-- Updated 2 December 2026 to keep restricted details out of the shared summary. -->
 			<dataGrid binding="assessments">
 				<boundColumn binding="hygieneAssessment" />
 				<boundColumn binding="continenceAssessment" />

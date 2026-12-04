@@ -74,7 +74,7 @@
 		<property name="roomNo" />
 		<property name="BIO" type="text" />
 		<property name="admissionDate" type="DateOnly" />
-		<many-to-one name="facilityName" entity-name="agedCareFacility" column="facilityName_id" cascade="persist,save-update,refresh,merge" foreign-key="FK_AGE_Resident_facilityName"/>
+		<many-to-one name="facility" entity-name="agedCareFacility" column="facility_id" cascade="persist,save-update,refresh,merge" foreign-key="FK_AGE_Resident_facility"/>
 		<bag name="assessments" cascade="all-delete-orphan">
 			<key column="parent_id" />
 			<one-to-many entity-name="agedCareAssessment" />

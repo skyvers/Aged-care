@@ -31,8 +31,6 @@ In our Aged Care app, we will define the following roles:
 
 Note: Before creating a new role, be careful about the roles which have been already created by [Foundry](https://foundry.skyve.org/foundry/): Viewer and Maintainer. If you want to delete any of these roles, please ensure that these roles have not already been assigned to any user. Otherwise, the app will not work. For this tutorial, we are not doing anything with the Viewer and Maintainer roles.
 
-Updated 2 December 2026: role names and XML closing tags match the example application.
-
 Open `agedCare.xml` to create new roles under the last entry in the `<roles>` tag and change the menu in the`<menu>` tag.
 
 ```xml

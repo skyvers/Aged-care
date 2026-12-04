@@ -10,8 +10,6 @@ sidebar:
 
 Use this H2 Docker deployment to build and browser-test local changes without configuring a local Wildfly server.
 
-Updated 2 December 2026: the local deployment pins the WildFly 39 image and binds its ports to localhost.
-
 ## Prerequisites
 
 - JDK 21 and Maven are installed

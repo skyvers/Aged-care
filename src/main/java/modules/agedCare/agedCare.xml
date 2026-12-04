@@ -90,7 +90,7 @@
 				<column binding="BIO" sortOrder="ascending" />
 				<column binding="admissionDate" sortOrder="ascending"
 					hidden="true" />
-				<column binding="facilityName" sortOrder="ascending" />
+				<column binding="facility.facilityName" sortOrder="ascending" />
 			</columns>
 		</query>
 

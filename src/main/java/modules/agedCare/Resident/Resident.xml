@@ -9,7 +9,7 @@
 	<description><![CDATA[Details of the resident admitted to the facility.]]></description>
 	<bizKey expression="Resident - {residentID}" />
 	<attributes>
-		<!-- Updated 2 December 2026 to allow the ID to be assigned on first save. -->
+		<!-- Not required in metadata because ResidentBizlet.preSave() assigns the ID on first save. -->
 		<text name="residentID">
 			<displayName>Resident ID</displayName>
 			<length>100</length>
@@ -33,7 +33,7 @@
 		<date required="true" name="admissionDate">
 			<displayName>Admission Date</displayName>
 		</date>
-		<association type="aggregation" name="facilityName">
+		<association type="aggregation" name="facility">
 			<displayName>Facility Name</displayName>
 			<documentName>Facility</documentName>
 		</association>

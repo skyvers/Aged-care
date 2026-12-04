@@ -28,7 +28,7 @@ import org.skyve.util.Util;
  * 
  * @depend - - - ResidentStatus
  * @navcomposed 1 assessments 0..n Assessment
- * @navhas n facilityName 0..1 Facility
+ * @navhas n facility 0..1 Facility
  * @stereotype "persistent"
  */
 @XmlType
@@ -69,7 +69,7 @@ public class Resident extends AbstractPersistentBean {
 	public static final String admissionDatePropertyName = "admissionDate";
 
 	/** @hidden */
-	public static final String facilityNamePropertyName = "facilityName";
+	public static final String facilityPropertyName = "facility";
 
 	/** @hidden */
 	public static final String assessmentsPropertyName = "assessments";
@@ -186,7 +186,7 @@ public class Resident extends AbstractPersistentBean {
 	/**
 	 * Facility Name
 	 **/
-	private Facility facilityName = null;
+	private Facility facility = null;
 
 	/**
 	 * Assessments
@@ -364,22 +364,22 @@ public class Resident extends AbstractPersistentBean {
 	}
 
 	/**
-	 * {@link #facilityName} accessor.
+	 * {@link #facility} accessor.
 	 * @return	The value.
 	 **/
-	public Facility getFacilityName() {
-		return facilityName;
+	public Facility getFacility() {
+		return facility;
 	}
 
 	/**
-	 * {@link #facilityName} mutator.
-	 * @param facilityName	The new value.
+	 * {@link #facility} mutator.
+	 * @param facility	The new value.
 	 **/
 	@XmlElement
-	public void setFacilityName(Facility facilityName) {
-		if (this.facilityName != facilityName) {
-			preset(facilityNamePropertyName, facilityName);
-			this.facilityName = facilityName;
+	public void setFacility(Facility facility) {
+		if (this.facility != facility) {
+			preset(facilityPropertyName, facility);
+			this.facility = facility;
 		}
 	}
 
