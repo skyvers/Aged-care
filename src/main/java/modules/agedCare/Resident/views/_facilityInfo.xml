@@ -19,7 +19,7 @@
 		</row>
 		<row>
 			<item>
-				<default binding="facilityName" />
+				<default binding="facility" />
 			</item>
 		</row>
 

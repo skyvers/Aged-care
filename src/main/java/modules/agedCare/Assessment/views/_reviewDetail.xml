@@ -7,24 +7,24 @@
 		<column percentageWidth="30" responsiveWidth="4" />
 		<column />
 		<row>
-			<item>
-				<default binding="createdBy" />
+			<item label="Assessment Created By" showLabel="true" required="false">
+				<label binding="createdBy.userName" formatted="true" />
 			</item>
 		</row>
 		
 		<row>
-			<item>
-				<default binding="assessmentReview" />
+			<item label="Assessment Review Time" showLabel="true" required="false">
+				<label value="{assessmentReview|DD_MMM_YYYY_HH24_MI}" />
 			</item>
 		</row>
 		<row>
-			<item>
-				<default binding="assessmentCreatedTime" />
+			<item label="Assessment Created Time" showLabel="true" required="false">
+				<label value="{assessmentCreatedTime|DD_MMM_YYYY_HH24_MI}" />
 			</item>
 		</row>
 		<row>
-			<item>
-				<default binding="nurse" />
+			<item label="Assessment Reviewed By" showLabel="true" required="false">
+				<label binding="nurse.userName" formatted="true" />
 			</item>
 		</row>
 	</form>

@@ -83,7 +83,7 @@ Open the resident `edit.xml` file and add the code given below.
 						</row>
 						<row>
 							<item>
-								<default binding="facility" />
+								<default binding="facilityName" />
 							</item>
 						</row>
 					</form>
@@ -110,12 +110,10 @@ Open the resident `edit.xml` file and add the code given below.
 		<tab title="Assessments">
 			<dataGrid binding="assessments">
 				<boundColumn binding="hygieneAssessment" />
-				<boundColumn binding="painAssessment" />
 				<boundColumn binding="continenceAssessment" />
 				<boundColumn binding="sleepAssessment" />
-				<boundColumn binding="behaviourAssessment" />
-				<boundColumn binding="assessmentCreatedBy" />
-				<boundColumn binding="assessmentReviewTime" />
+				<boundColumn binding="createdBy" editable="false" />
+				<boundColumn binding="assessmentReview" editable="false" />
 				<onAddedHandlers />
 				<onEditedHandlers />
 				<onRemovedHandlers />
@@ -186,7 +184,7 @@ Add `border` and `borderTitle` in the `<form>` tag.
 						</row>
 						<row>
 							<item>
-								<default binding="facility" />
+								<default binding="facilityName" />
 							</item>
 						</row>
 					</form>
@@ -213,12 +211,10 @@ Add `border` and `borderTitle` in the `<form>` tag.
 		<tab title="Assessments">
 			<dataGrid binding="assessments">
 				<boundColumn binding="hygieneAssessment" />
-				<boundColumn binding="painAssessment" />
 				<boundColumn binding="continenceAssessment" />
 				<boundColumn binding="sleepAssessment" />
-				<boundColumn binding="behaviourAssessment" />
-				<boundColumn binding="assessmentCreatedBy" />
-				<boundColumn binding="assessmentReviewTime" />
+				<boundColumn binding="createdBy" editable="false" />
+				<boundColumn binding="assessmentReview" editable="false" />
 				<onAddedHandlers />
 				<onEditedHandlers />
 				<onRemovedHandlers />
@@ -372,12 +368,10 @@ Change `edit.xml` view to as below:
 		<tab title="Assessments">
 			<dataGrid binding="assessments">
 				<boundColumn binding="hygieneAssessment" />
-				<boundColumn binding="painAssessment" />
 				<boundColumn binding="continenceAssessment" />
 				<boundColumn binding="sleepAssessment" />
-				<boundColumn binding="behaviourAssessment" />
-				<boundColumn binding="assessmentCreatedBy" />
-				<boundColumn binding="assessmentReviewTime" />
+				<boundColumn binding="createdBy" editable="false" />
+				<boundColumn binding="assessmentReview" editable="false" />
 				<onAddedHandlers />
 				<onEditedHandlers />
 				<onRemovedHandlers />
@@ -581,7 +575,7 @@ In the Assessment -> views package, create a new file called `_residentInfo.xml`
 
 #### Assessment Detail Component
 
-In the Assessment -> views package, create a new file called `_assessmentDetail.xml` with ots content as below:
+In the Assessment -> views package, create a new file called `_assessmentDetail.xml` with its content as below:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -635,13 +629,13 @@ In the Assessment -> views package, create a new file called`_reviewDetail.xml` 
 		<column percentageWidth="30" responsiveWidth="4" />
 		<column />
 		<row>
-			<item>
-				<default binding="assessmentCreatedBy" />
+			<item label="Assessment Created By" showLabel="true" required="false">
+				<label binding="createdBy.userName" formatted="true" />
 			</item>
 		</row>
 		<row>
-			<item>
-				<default binding="assessmentReviewTime" />
+			<item label="Assessment Review Time" showLabel="true" required="false">
+				<label value="{assessmentReview|DD_MMM_YYYY_HH24_MI}" />
 			</item>
 		</row>
 	</form>

@@ -13,7 +13,8 @@ public class Reviewed implements ServerSideAction<Assessment> {
 	@Override
 	public ServerSideActionResult<Assessment> execute(Assessment bean, WebContext webContext) throws Exception {
 		bean.setAssessmentReview(new DateTime());
-		bean.setCreatedBy(ModulesUtil.currentAdminUser());
+		// Record the reviewer without replacing the creator.
+		bean.setNurse(ModulesUtil.currentAdminUser());
 		return new ServerSideActionResult<>(bean);
 	}
 

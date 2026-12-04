@@ -22,8 +22,8 @@ public class ResidentBizlet extends Bizlet<Resident> {
 	@Override
 	public void preSave(Resident bean) throws Exception {
 
-		if (bean.getResidentID() == null) {
-			String residentId = CORE.getNumberGenerator().next("P", Resident.MODULE_NAME, Resident.DOCUMENT_NAME,
+		if (bean.getResidentID() == null || bean.getResidentID().isBlank()) {
+			String residentId = CORE.getNumberGenerator().next("R", Resident.MODULE_NAME, Resident.DOCUMENT_NAME,
 					Resident.residentIDPropertyName, 4);
 			bean.setResidentID(residentId);
 			return;

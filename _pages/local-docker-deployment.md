@@ -12,7 +12,7 @@ Use this H2 Docker deployment to build and browser-test local changes without co
 
 ## Prerequisites
 
-- Maven is installed
+- JDK 21 and Maven are installed
 - Docker and Docker Compose are installed
 - Docker is running
 
@@ -21,7 +21,7 @@ Use this H2 Docker deployment to build and browser-test local changes without co
 Build the exploded WAR and content add-in from the project root:
 
 ```bash
-mvn clean compile skyve:generateDomain war:exploded
+mvn clean compile skyve:generateDomain test war:exploded
 ```
 
 ## Prepare the deployment

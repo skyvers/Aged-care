@@ -23,7 +23,7 @@ For more information about Document scopes, see [the Developer Guide section on 
 
 In our Aged Care app, we will define the following roles:
 
-1. Nurse: A Nurse has all permissions in the Resident and Assessment documents. But in the facility document, nurses can only have update and scope permission.
+1. Nurse: A Nurse has all permissions in the Resident and Assessment documents. But in the facility document, nurses have read-only access within the Customer scope.
 
 2. Carer: A Carer has \_RU_C permissions in the Resident document, \_R_ \_C permissions in the Facility document, and CRU_C permissions in the Assessment document.
 
@@ -66,7 +66,7 @@ Open `agedCare.xml` to create new roles under the last entry in the `<roles>` ta
         <document name="Assessment" permission="CRUDC" />
       </privileges>
     </role>
-    <role name="Nurse">
+    <role name="Nurses">
       <description>Permission to see all Assessments</description>
       <privileges>
         <document name="Resident" permission="CRUDC" />
@@ -74,7 +74,7 @@ Open `agedCare.xml` to create new roles under the last entry in the `<roles>` ta
         <document name="Assessment" permission="CRUDC" />
       </privileges>
     </role>
-    <role name="Carer">
+    <role name="Carers">
       <description>Permission to see only Carer Assessments</description>
       <privileges>
         <document name="Resident" permission="_RU_C"></document>
@@ -93,20 +93,20 @@ Open `agedCare.xml` to create new roles under the last entry in the `<roles>` ta
   </roles>
   <menu>
     <list document="Resident" name="Residents">
-      <role name="Nurse" />
+      <role name="Nurses" />
       <role name="Manager" />
-      <role name="Carer" />
+      <role name="Carers" />
     </list>
     <list document="Facility" name="Facilities">
       <role name="Manager" />
     </list>
     <list document="Assessment" name="Assessments">
-      <role name="Nurse" />
-      <role name="Carer" />
+      <role name="Nurses" />
+      <role name="Carers" />
       <role name="Manager" />
     </list>
   </menu>
-<module>
+</module>
 ```
 
 In the next section, we will use these permissions by applying conditions to our documents.

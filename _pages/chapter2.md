@@ -95,6 +95,8 @@ The Resident document contains the attributes as below:
 | Admission Date | Date        |
 | Facility       | Association |
 
+Use `roomNo` for the Room Number attribute name and `facility` for the Facility association name to match the Facility document.
+
 The `Facility` attribute will be an association to a Facility (held in the Facility data table). The association represents a link to the entire Facility record (including name, address etc). In a database this is called a foreign key, but in Skyve it is called an association. In the Aged Care application we are building, we will expect to see a drop-down list for this attribute, so that the user can select the associated Facility record.
 
 Now, we will create the Resident document and add attributes to the Resident document in following steps:
@@ -139,7 +141,7 @@ The attributes for Facility document are given below:
 | Facility Manager | Association |        |
 | Location         | Geometry    |        |
 
-The `Facility Manager` attribute will be an association to a system user (held in the User data table). The association represents a link to the entire User record (including name, access levels, contact details, etc.). In a database, this is called a foreign key, but in Skyve, it is called an association. In the Aged Care application we are building, we will expect to see a drop-down list for this attribute, so that the user can select the associated record for the system user who is the facility manager.
+The `Facility Manager` attribute will be an association to a Contact in the Admin module, so that the user can select the person who manages the facility.
 
 Adding attributes to this document will follow the same steps as we followed for Resident document. It should appear as below:
 
@@ -161,6 +163,8 @@ The attributes for the Assessments document are as below:
 | Behaviour Assessment   | Memo        |
 | Assessment Created By  | Association |
 | Assessment Review Time | Date/Time   |
+
+Use `createdBy` for Assessment Created By and `assessmentReview` for Assessment Review Time to match the later code examples.
 
 The `Assessment Created By` attribute will be an association to a system user (held in the User data table). The association represents a link to the entire User record (including name, access levels, contact details etc). In a database, this is called a foreign key, but in Skyve, it is called an association. In the Aged Care application we are building, we will expect to see a drop-down list for this attribute so that the user can select the associated record for the system user who is a Staff member.
 
