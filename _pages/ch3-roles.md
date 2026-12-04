@@ -21,6 +21,32 @@ If the role specified the privilege `CRUDC` this would mean that a user with thi
 
 For more information about Document scopes, see [the Developer Guide section on Scoping](https://skyvers.github.io/skyve-dev-guide/concepts/#document-scoping).
 
+### Check the different access controls
+
+Added 2 December 2026: this comparison separates document privileges, record scope, menus, action privileges and screen visibility.
+
+| Control | Question it answers | Tutorial example |
+| --- | --- | --- |
+| Document privilege | May this user create, read, update or delete this document type? | Carers can update Residents but cannot create or delete them. |
+| Record scope | Which records does that privilege cover? | The final `C` in `CRUDC` means Customer scope, not Carer. |
+| Menu role | Is this navigation item available? | Only Managers have the Facility menu, even though Carers and Nurses can read Facility records for associations. |
+| Action privilege | May this user execute the named action? | Only the `Nurses` role grants Assessment's `Reviewed` action. |
+| View condition | Should this screen show or enable this widget? | The `roleCarer` condition hides Pain/Behaviour inputs in the Assessment view. |
+
+A menu rule or visibility condition is not a substitute for document/action privileges. Hiding a field here does not by itself protect that field through APIs, exports or other views. Customer scope also does not mean "only the Facility currently open"; the Facility list filter is a separate view configuration.
+
+For users with just the tutorial role and required basic access, expect:
+
+| Capability | Carers | Nurses | Manager |
+| --- | --- | --- | --- |
+| Resident create/read/update/delete | Read, update | All four | All four |
+| Facility create/read/update/delete | Read | Read | All four |
+| Assessment create/read/update/delete | Create, read, update | All four | All four |
+| Facility menu | No | No | Yes |
+| Reviewed action | No | Yes | No |
+
+Check both the allowed and denied cases with separate users. Extra assigned groups can grant additional privileges; a user with both Manager and Nurses roles can use Reviewed because of the Nurses role. Continue with [Groups and Users]({{ '/chapter4/' | relative_url }}) to assign and exercise the roles.
+
 In our Aged Care app, we will define the following roles:
 
 1. Nurse: A Nurse has all permissions in the Resident and Assessment documents. But in the facility document, nurses can only have update and scope permission.

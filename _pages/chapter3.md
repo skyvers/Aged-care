@@ -12,6 +12,8 @@ In this section, we will work on setting the project up for collaboration, and c
 
 For more information, visit our [Dev Guide](https://skyvers.github.io/skyve-dev-guide/) - which will help you learn and understand about our development. It also covers most [Skyve Framework](https://skyve.org) elements and concepts. In addition, there are many real examples for you to refer to.
 
+Added 2 December 2026: [How the Skyve pieces fit together]({{ '/understanding-skyve/' | relative_url }}) maps the files you will edit and explains what Generate Domain produces.
+
 ## 3.1. Collaboration
 
 Next, we need to set our application up for collaboration using GitHub.

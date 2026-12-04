@@ -59,7 +59,7 @@ Now, I will take you step by step through the creation of the application:
 
 ## 2.3. Data-driven Design in Foundry
 
-Data driven design refers to how organisations use data to make their content more appealing to users by analysing their behaviour. In Skyve Foundry, we used different data designs such as modules, documents, and attributes to design an application.
+In Skyve Foundry, we describe the application using modules, documents, attributes and relationships. Skyve uses these definitions to provide the application's data handling and screens.
 
 **Modules:** In Skyve, modules define self-contained areas of functionality and have their own menu group. By default, Foundry apps start with a single module called the Admin module. In the Design tab of your application, you can add or remove a module using the Add button.
 
@@ -71,12 +71,29 @@ Data driven design refers to how organisations use data to make their content mo
 
 * Text or String: Used for a combination of any characters that appear on a keyboard, such as letters, numbers and symbols.
 * Memo: Used to store a large amount of text. It is also called "Long Text".
-* Date: Includes the time, year, name of the day of the week, and time zone.
+* Date: Used for a calendar date, such as a Resident's date of birth; use Date/Time when a time is also needed.
 * Image: Used when we want to upload an image into our document.
 * Integer: Used to store the numeric values.
-* Geometry: Used to map a three-dimensional object, such as a building.
+* Geometry: Used for a spatial value, such as a location shown on a map.
 * Date/Time: Used for values that contain both date and time parts.
 * Association: Used where there is a relationship between two entity objects based on common attributes. An entity object only needs an association to access the data of another entity object.
+
+### How these definitions become an application
+
+Added 2 December 2026: the [Room No. worked example]({{ '/understanding-skyve/' | relative_url }}) traces one attribute through metadata, generated Java and a browser field.
+
+In this tutorial, data-driven design means describing business records and their relationships so Skyve can supply the application's data handling and screens. The document is the record type; its attributes are the values on each record. Foundry lets you define these without writing the XML by hand.
+
+### Relationships: linking records or owning children
+
+| Tutorial relationship | Definition | Why use it? |
+| --- | --- | --- |
+| Resident → Facility | The Resident's `facilityName` is an aggregation association. | Many Residents can refer to the same independently managed Facility. Selecting it links the record rather than copying its name/address. |
+| Resident → Assessments | The Resident's `assessments` is a child collection; Assessment declares Resident as its parent. | One Resident owns multiple Assessments. The child points back to its Resident and can be edited within that parent's workflow. |
+
+An association selects one related record; a collection holds multiple related records. Aggregation and composition describe ownership, not just how a screen looks. A composition owns the related record's lifecycle; a child collection is a composition in which the child points back to its parent. Deleting an owning record can therefore delete its composed children, whereas deleting a referencing Resident does not delete its aggregated Facility. Use fictional data when exploring deletion behaviour.
+
+Follow the relationship types shown in this tutorial. A Facility's Residents list is filtered using the Resident's Facility association; displaying that list does not make Residents children owned by the Facility.
 
 ## 2.4. Create your Resident document
 

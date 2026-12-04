@@ -16,6 +16,22 @@ Each document package can include declarations of actions, reports, views and th
 
 You can read more about Bizlet and Extension classes in the [bizlet chapter](https://skyvers.github.io/skyve-dev-guide/bizlets/#bizlets) of the developer guide.
 
+### Choose a lifecycle hook or an Action
+
+Added 2 December 2026: this comparison explains when the tutorial's defaults, number generation and review behaviour run.
+
+| Use | Runs when | Example and reason |
+| --- | --- | --- |
+| `Bizlet.newInstance()` | Skyve creates a new bean through its document lifecycle. | Set initial Assessment creator/time so the new form already has them. Creating a bean alone does not save a database record. |
+| `Bizlet.preSave()` | Skyve's persistence save lifecycle reaches the pre-save hook. | Assign a Resident ID on save, guarded by a null check so subsequent saves keep the same ID. |
+| A server-side Action | An authorised user invokes that named action. | Reviewed records a deliberate review; it should not run every time someone opens or saves an Assessment. |
+
+Use `Assessment.newInstance()` rather than constructing a generated class directly when you need Skyve's new-instance lifecycle. Use lifecycle hooks for rules that belong to that document operation, and an Action for an explicit user operation. A view condition decides presentation; it is not a place to save records.
+
+In this tutorial the [Reviewed Action]({{ '/ch4-actions/' | relative_url }}) updates the bean and returns it; its Java code has no persistence save call. Follow the screen's Save workflow to persist those changes, then reopen the record to verify them. Do not assume every Action automatically saves its result.
+
+When moving ID generation from `newInstance()` to `preSave()`, complete the accompanying required-field and visibility changes in the steps below. Otherwise validation can prevent the save from reaching the intended lifecycle step.
+
 ### Bizlet ResidentID
 
 First of all, let's show you how to create a Bizlet for the Resident document to customize the document behaviour. Skyve uses a naming convention to locate the Bizlet for a document, where it expects the bizlet to be named `<DocumentName>Bizlet`. So for our Resident document, we will be creating a `ResidentBizlet`.
